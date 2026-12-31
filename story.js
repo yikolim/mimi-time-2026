@@ -59,20 +59,49 @@ for(let i=0;i<42;i++){
  $('#ending').append(star)
 }
 const trips=['Philadelphia','New York','Greater Boston','Cancún','San Francisco','Montréal + Québec','LA + Joshua Tree','Portland, Maine','Providence, Rhode Island','Burlington, Vermont']
+const regions=['Pennsylvania, USA','New York, USA','Massachusetts, USA','Quintana Roo, Mexico','California, USA','Québec, Canada','California, USA','Maine, USA','Rhode Island, USA','Vermont, USA']
+const destinations=['Philadelphia','New York City','Greater Boston','Cancún','San Francisco','Montréal + Québec City','Los Angeles + Joshua Tree National Park','Portland','Providence','Burlington']
+const totals=all('#yearNumbers li').map(row=>{
+ const number=row.querySelector('span')
+ row.setAttribute('aria-label',row.textContent)
+ return {row,number,value:Number(number.textContent)}
+})
+let counting
+function countYear(active){
+ cancelAnimationFrame(counting)
+ if(!active)return
+ const start=performance.now()
+ function step(now){
+  const t=now-start
+  totals.forEach(({row,number,value},i)=>{
+   const p=reduce.matches?1:Math.max(0,Math.min(1,(t-300-i*800)/670))
+   row.style.opacity=Math.min(1,p*2.5)
+   row.style.transform='translateY('+(1-p)*(1-p)*10+'px)'
+   const n=String(Math.round(value*(1-(1-p)**2)))
+   if(number.textContent!==n)number.textContent=n
+  })
+  if(!reduce.matches&&t<4250)counting=requestAnimationFrame(step)
+ }
+ step(start)
+}
 const picks=[],choices=$('#choices'),submitPicks=$('#submitPicks')
 function refreshPicks(){
  for(const [i,b] of Array.from(choices.children).entries()){
   const rank=picks.indexOf(i)+1
   b.firstChild.textContent=rank||''
   b.setAttribute('aria-pressed',String(!!rank))
-  b.setAttribute('aria-label',trips[i]+(rank?', rank '+rank:''))
+  b.setAttribute('aria-label',destinations[i]+', '+regions[i]+(rank?', rank '+rank:''))
   b.disabled=!rank&&picks.length===3
  }
  submitPicks.disabled=picks.length!==3
 }
 trips.forEach((name,i)=>{
  const button=document.createElement('button')
- button.append(document.createElement('span'),name)
+ const text=document.createElement('div'),locationLine=document.createElement('small')
+ text.textContent=destinations[i]
+ locationLine.textContent=regions[i]
+ text.append(locationLine)
+ button.append(document.createElement('span'),text)
  button.onclick=()=>{
   if(picks.includes(i))picks.splice(picks.indexOf(i),1)
   else if(picks.length<3)picks.push(i)
@@ -102,12 +131,12 @@ submitPicks.onclick=()=>{
 }
 $('#repick').onclick=()=>{resetPicks();choices.firstChild.focus({preventScroll:true})}
 
-const backdrop=x=>x.end===3?'#edf2ed':x.end===1?'#171d36':x.end===2?'#f5e7dc':tint(x.k)
+const backdrop=x=>x.end===4?'#e5f0e6':x.end===3?'#edf2ed':x.end===1?'#171d36':x.end===2?'#f5e7dc':tint(x.k)
 function rebuild(k=0,id){
  const opening=current===0&&scrollY<$('#giftStop').offsetHeight*1.95
  k=Math.max(0,Math.min(titles.length-1,k))
  items=titles.flatMap((_,k)=>[{k},...photos.filter(x=>x.k===k)])
- for(let end of [1,2,3])items.push({id:'ending-'+end,k:titles.length-1,end,seconds:end===1?4:end===2?10:0})
+ for(let end of [1,2,4,3])items.push({id:'ending-'+end,k:titles.length-1,end,seconds:end===1?4:end===2?10:end===4?8:0})
  $('#pages').replaceChildren(...items.map(()=>document.createElement('section')))
  current=items.findIndex(x=>x.k===k&&x.id===id)
  if(current<0)current=items.findIndex(x=>x.k===k)
@@ -168,6 +197,7 @@ function celebrate(x){
  setTimeout(()=>layer.remove(),2850)
 }
 function update(x){
+ countYear(x.end===4)
  celebrate(x)
  if(x.end)document.body.dataset.end=x.end
  else delete document.body.dataset.end
@@ -194,7 +224,7 @@ function update(x){
  $('h1').style.setProperty('--title-size',Math.max(5,Math.min(14,37/Math.sqrt(titles[k].length)))+'vmin')
  $('#number').textContent=x.end?'':'Chapter '+num(k+1)+(n?'  ·  '+n+' / '+(group.length-1):' / '+num(titles.length))
  $('#bars').replaceChildren(...titles.map((_,j)=>{let el=document.createElement('i');if(j<=k)el.className='on';return el}))
- $('#next span').textContent=current===items.length-1?'Back to start':x.end===2?'Rank your trips':items[current+1]?.id?(n?'Next':'View photos'):'Next chapter'
+ $('#next span').textContent=current===items.length-1?'Back to start':x.end===2?'Our year':x.end===4?'Rank your trips':items[current+1]?.id?(n?'Next':'View photos'):'Next chapter'
  $('#next svg').style.transform=current===items.length-1?'rotate(180deg)':''
 
 }

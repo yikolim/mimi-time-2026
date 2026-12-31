@@ -200,3 +200,20 @@ body[data-end="3"] footer .line{justify-content:flex-end;gap:20px}
 #repick{margin:2dvh auto 0;text-decoration:underline;text-underline-offset:5px;font:italic 16px Georgia}
 @media(prefers-reduced-motion:no-preference){#rankResult:not([hidden]){animation:riseLine .7s ease both}#rankRows span:last-child{animation:riseLine .85s .35s ease both}}
 @media(max-height:700px) and (min-width:550px){#rankForm{width:min(100%,710px)}#choices{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}#submitPicks{max-width:360px;margin-inline:auto}}
+#yearNumbers{display:none}
+body[data-end="4"] #ending{background:radial-gradient(ellipse at 95% 95%,#f9ccbd,transparent 55%),linear-gradient(155deg,#adcfc9,#f8f4e3 62%,#fff0de)}
+body[data-end="4"] #yearNumbers{display:block;color:#183d3a;width:min(83vw,54dvh,450px)}
+body[data-end="4"] footer{color:#183d3a;text-shadow:none}
+#yearNumbers h2{font:600 calc(7.2*var(--u))/1 Georgia,serif;letter-spacing:-.045em;margin:0}
+#yearNumbers em{display:block;font:400 calc(14*var(--u))/1.05 var(--script);letter-spacing:-.04em;margin-top:calc(2*var(--u))}
+#yearNumbers ul{padding:0;margin:calc(8*var(--u)) 0 0;list-style:none}
+#yearNumbers li{display:flex;align-items:center;gap:9%;border-top:1px solid #254a4333;min-height:calc(15*var(--u));font:400 calc(6*var(--u))/1.05 Georgia,serif;letter-spacing:-.035em}
+#yearNumbers li span{width:31%;text-align:right;font:italic calc(10*var(--u))/1 Georgia,serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#yearNumbers li:last-child{color:#8e3838}
+#choices button{font-size:clamp(16px,2.2dvh,20px);line-height:1.05;text-align:left;padding:5px 0;min-height:clamp(45px,5.85dvh,58px)}
+#choices small{display:block;margin-top:3px;font:400 12px/1.15 system-ui;text-transform:none;letter-spacing:0;color:#43586b}
+#rankForm p{font-size:clamp(14px,3.95vw,17px);margin:7px 0 13px}
+#submitPicks{margin-top:12px}
+#ranking h2{font-size:clamp(23px,7vw,39px)}
+#ranking #rankHeading{font-size:clamp(44px,13vw,70px)}
+@media(max-width:550px){#choices button{gap:11px}#choices button:nth-child(7){font-size:clamp(14px,4vw,17px)}}
