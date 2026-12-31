@@ -35,3 +35,11 @@
 #factor{font:13px system-ui;font-variant-numeric:tabular-nums}
 @media(max-width:620px){#cropper{height:100dvh;border-radius:0}.cropHeader{padding-top:max(14px,env(safe-area-inset-top))}.cropTools{padding-bottom:max(12px,env(safe-area-inset-bottom))}#ratios button{font-size:12px;padding:0 7px}}
 @media(max-height:520px){#cropper[open]{height:100dvh;width:100vw;display:grid;grid-template:60px minmax(0,1fr) / 60% 40%;padding-bottom:8px}.cropHeader{grid-column:span 2}.cropTools{align-self:center}}
+
+#sheet.tiles{place-items:center}
+#sheet.tiles button{justify-self:center;align-self:center;transform:rotate(-3deg)}
+#sheet.tiles button:nth-child(even){transform:rotate(3deg)}
+#sheet.tiles img,#library .mini img{object-fit:contain;object-position:center}
+#sheet.tiles button:before{top:-8%;height:clamp(10px,2vmin,20px)}
+#sheet.tiles:after{left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);font-size:clamp(19px,5vmin,36px);-webkit-text-stroke:2px #fff7e3}
+@media(min-aspect-ratio:3/4){#sheet.tiles.size3{grid-template-columns:repeat(2,minmax(0,1fr))}}
