@@ -10,14 +10,14 @@ const media=id=>locals.get(id)?.url||'memories/'+id+'.jpg'+(id===22?'?v=full':''
 const thumb=id=>locals.get(id)?.url||'thumbs/'+id+'.jpg'+(id===22?'?v=full':'')
 const materialize=row=>({...row,id:'album-'+row.ids[0],url:media(row.ids[0]),thumb:thumb(row.ids[0])})
 const editor=$('#editor'),clip=$('#clip')
-let clipNeedsTap=false,videoMuted=false,flowerClip=false
+let clipNeedsTap=false,videoMuted=false
 function showClipSound(){
  $('#soundClip').textContent=clip.muted?'Unmute':'Mute'
 }
 clip.addEventListener('volumechange',()=>{
  if(!clip.hidden){
   if(!clip.muted)clipNeedsTap=false
-  if(!clipNeedsTap&&!flowerClip)videoMuted=clip.muted
+  if(!clipNeedsTap)videoMuted=clip.muted
   showClipSound()
  }
 })
@@ -232,9 +232,8 @@ function update(x){
  clip.pause();clip.hidden=!movie
  if(movie){
  clip.src='clips/'+x.ids[0]+'.mp4';clip.poster=x.url
- flowerClip=x.ids[0]===73
  clipNeedsTap=false
- clip.muted=flowerClip||videoMuted
+ clip.muted=videoMuted
  showClipSound()
  if(!dialog.open)playStoryClip()
  }else if(clip.hasAttribute('src')){clip.removeAttribute('src');clip.load()}
