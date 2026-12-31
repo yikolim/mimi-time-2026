@@ -4,15 +4,15 @@ titles=['Winter in Philly','Cancún','Westford','Montréal','Joshua Tree','Disne
 notes=['Dinner for two while the snow fell.','Two paddlers and a raccoon on shore.','Four cats sharing one patch of sun.','Our green car under the red maples.','A little blue Beetle on a winding road.','Two gingerbread friends, one last climb.'],
 colors=[['#395773','#005954','#334e35','#87452d','#456179','#674f7b'],['#153735','#005149','#264333','#743f30','#825033','#564862']];
 const dialog=$('dialog'),input=$('input[accept="image/*"]'),modes=all('nav button'),picture=$('#picture'),printEl=$('#print'),wash=$('#wash'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
-const standard=[{"k":0,"ids":[44],"crops":[{"x":0.8214997900181474,"y":0.5214884518028978,"zoom":1.2317219782042117,"ratio":0.75}],"caption":""},{"k":0,"ids":[45],"crops":[{"x":0.6312911844866986,"y":0.5258587110009622,"zoom":1.9576010406612192,"ratio":0.75}],"caption":"food for two ☺️"},{"k":0,"ids":[52],"crops":[null],"caption":"we <3 kim's"},{"k":0,"ids":[46],"crops":[{"x":0.7200866455809793,"y":0.5246074246864404,"zoom":1.5950858156811547,"ratio":0.75}],"caption":""},{"k":0,"ids":[41],"crops":[null],"caption":"claire becoming certified dentist!"},{"k":0,"ids":[48],"crops":[{"x":0.3674533949126362,"y":0.7546970197443112,"zoom":1.675148211598328,"ratio":0.75}],"caption":"ny!"},{"k":0,"ids":[43,47],"crops":[null,null],"caption":"turning green"},{"k":0,"ids":[50],"crops":[null],"caption":""},{"k":0,"ids":[51,19],"crops":[{"x":0.26661677936548717,"y":0.6506437814167726,"zoom":1.2666488841356027,"ratio":0.75},null],"caption":""},{"k":1,"ids":[56],"crops":[null],"caption":""},{"k":1,"ids":[66],"crops":[null],"caption":""},{"k":1,"ids":[84],"crops":[{"zoom":1,"x":0.5,"y":0.5,"ratio":0.7497069167643611}],"caption":""},{"k":1,"ids":[67],"crops":[{"x":0.1262307955189769,"y":0.8675927944298613,"zoom":1.7326842936906481,"ratio":0.75}],"caption":""},{"k":1,"ids":[78],"crops":[null],"caption":""},{"k":1,"ids":[79],"crops":[{"x":0.4999999999999993,"y":0.5000000000000012,"zoom":1.1759982143235017,"ratio":0.5625}],"caption":""},{"k":2,"ids":[74],"crops":[null],"caption":"claire yu pre-tesla"},{"k":2,"ids":[7],"crops":[null],"caption":"claire yu post-tesla"},{"k":2,"ids":[0],"crops":[null],"caption":""},{"k":2,"ids":[20],"crops":[null],"caption":"mimi car 1 + mimi car 2"},{"k":2,"ids":[4,5],"crops":[null,null],"caption":"we love our jinjee · wagyu"},{"k":2,"ids":[68],"crops":[null],"caption":"mimi bday mimi cake"},{"k":2,"ids":[8,12],"crops":[null,{"x":0.49549522606836227,"y":0.785204016714799,"zoom":1.7759430492846853,"ratio":0.75}],"caption":"world cup in boston + mango beer"},{"k":2,"ids":[10],"crops":[null],"caption":""},{"k":2,"ids":[65],"crops":[null],"caption":""},{"k":2,"ids":[11],"crops":[null],"caption":"summer in cambridge"},{"k":2,"ids":[33],"crops":[{"x":0.5000000000000004,"y":0.7954666544021147,"zoom":1.2354355563579469,"ratio":1.3333333333333333}],"caption":"mimi car 2 turning british green"},{"k":2,"ids":[80],"crops":[null],"caption":"teethies"},{"k":2,"ids":[22],"crops":[{"x":0.6973006194503857,"y":1,"zoom":1.158468864576732,"ratio":1.3333333333333333}],"caption":"<3"},{"k":2,"ids":[26],"crops":[null],"caption":"in n out deliveries"},{"k":2,"ids":[27],"crops":[null],"caption":""},{"k":2,"ids":[24],"crops":[null],"caption":""},{"k":2,"ids":[34],"crops":[null],"caption":""},{"k":2,"ids":[28,29,31],"crops":[null,null,null],"caption":""},{"k":3,"ids":[32],"crops":[null],"caption":""},{"k":3,"ids":[73],"crops":[null],"caption":""},{"k":3,"ids":[13,16],"crops":[null,null],"caption":"jammy · camping in car"},{"k":3,"ids":[17,18],"crops":[null,null],"caption":""},{"k":3,"ids":[70],"crops":[null],"caption":"julep"},{"k":3,"ids":[15],"crops":[null],"caption":""},{"k":3,"ids":[81],"crops":[null],"caption":"nat geo but omega park!"},{"k":3,"ids":[83],"crops":[null],"caption":""},{"k":4,"ids":[37],"crops":[null],"caption":""},{"k":4,"ids":[36],"crops":[null],"caption":""},{"k":4,"ids":[75],"crops":[null],"caption":"iphone duo and butterland"},{"k":4,"ids":[38],"crops":[null],"caption":""},{"k":4,"ids":[54,53],"crops":[null,null],"caption":""},{"k":4,"ids":[85],"crops":[{"zoom":1,"x":0.5,"y":0.5,"ratio":0.7497069167643611}],"caption":""},{"k":4,"ids":[55],"crops":[null],"caption":""},{"k":4,"ids":[57],"crops":[null],"caption":""},{"k":4,"ids":[3,58],"crops":[null,null],"caption":""},{"k":5,"ids":[63],"crops":[null],"caption":""},{"k":5,"ids":[60],"crops":[null],"caption":""},{"k":5,"ids":[77],"crops":[null],"caption":""},{"k":5,"ids":[61,64],"crops":[null,null],"caption":""},{"k":5,"ids":[62],"crops":[null],"caption":""},{"k":5,"ids":[86],"crops":[null],"caption":""}]
-const locals=new Map(),isVideo=id=>typeof id==='number'&&((id>=73&&id<=83)||id===86)
+const standard=[{"k":0,"seconds":null,"ids":[44],"crops":[{"x":0.8214997900181474,"y":0.5214884518028978,"zoom":1.2317219782042117,"ratio":0.75}],"caption":"henlo who r ju"},{"k":0,"seconds":null,"ids":[45],"crops":[{"x":0.6312911844866986,"y":0.5258587110009622,"zoom":1.9576010406612192,"ratio":0.75}],"caption":"always dinner for two ☺️"},{"k":0,"seconds":null,"ids":[52],"crops":[null],"caption":"we <3 kim's"},{"k":0,"seconds":null,"ids":[46],"crops":[{"x":0.7200866455809793,"y":0.5246074246864404,"zoom":1.5950858156811547,"ratio":0.75}],"caption":""},{"k":0,"seconds":null,"ids":[41],"crops":[null],"caption":"claire becoming certified dentist!"},{"k":0,"seconds":null,"ids":[48],"crops":[{"x":0.3674533949126362,"y":0.7546970197443112,"zoom":1.675148211598328,"ratio":0.75}],"caption":"ny!"},{"k":0,"seconds":null,"ids":[43,47],"crops":[null,null],"caption":"turning green"},{"k":0,"seconds":null,"ids":[50],"crops":[null],"caption":""},{"k":0,"seconds":null,"ids":[51,19],"crops":[{"x":0.26661677936548717,"y":0.6506437814167726,"zoom":1.2666488841356027,"ratio":0.75},null],"caption":""},{"k":1,"seconds":null,"ids":[56],"crops":[{"x":0.84,"y":0.5,"zoom":1,"ratio":0.8}],"caption":""},{"k":1,"seconds":null,"ids":[66],"crops":[null],"caption":""},{"k":1,"seconds":null,"ids":[67],"crops":[{"x":0.1262307955189769,"y":0.8675927944298613,"zoom":1.7326842936906481,"ratio":0.75}],"caption":""},{"k":1,"seconds":null,"ids":[78],"crops":[null],"caption":""},{"k":1,"seconds":null,"ids":[79],"crops":[{"x":0.4999999999999993,"y":0.5000000000000012,"zoom":1.1759982143235017,"ratio":0.5625}],"caption":""},{"k":2,"seconds":null,"ids":[74],"crops":[null],"caption":"claire yu pre-tesla"},{"k":2,"seconds":null,"ids":[7],"crops":[null],"caption":"claire yu post-tesla"},{"k":2,"seconds":null,"ids":[0],"crops":[null],"caption":""},{"k":2,"seconds":null,"ids":[20],"crops":[null],"caption":"mimi car 1 + mimi car 2"},{"k":2,"seconds":null,"ids":[4,5],"crops":[null,null],"caption":"we love our jinjee · wagyu"},{"k":2,"seconds":null,"ids":[68],"crops":[null],"caption":"mimi bday mimi cake"},{"k":2,"seconds":null,"ids":[8,10,65,12],"crops":[null,null,null,{"x":0.49549522606836227,"y":0.785204016714799,"zoom":1.7759430492846853,"ratio":0.75}],"caption":"world cup in boston + mango beer"},{"k":2,"seconds":null,"ids":[11],"crops":[null],"caption":"summer in cambridge"},{"k":2,"seconds":null,"ids":[33],"crops":[{"x":0.5000000000000004,"y":0.7954666544021147,"zoom":1.2354355563579469,"ratio":1.3333333333333333}],"caption":"mimi car 2 turning british green"},{"k":2,"seconds":null,"ids":[84],"crops":[{"zoom":1,"x":0.5,"y":0.5,"ratio":0.7497069167643611}],"caption":"teethies"},{"k":2,"seconds":null,"ids":[22,24],"crops":[null,null],"caption":"<3"},{"k":2,"seconds":null,"ids":[26,27],"crops":[null,null],"caption":"in n out deliveries"},{"k":2,"seconds":null,"ids":[34,28,29,31],"crops":[null,null,null,null],"caption":""},{"k":3,"seconds":null,"ids":[32],"crops":[null],"caption":""},{"k":3,"seconds":null,"ids":[73],"crops":[null],"caption":""},{"k":3,"seconds":null,"ids":[15,13,16],"crops":[null,null,null],"caption":"jammy · camping in car"},{"k":3,"seconds":null,"ids":[17,18],"crops":[null,null],"caption":""},{"k":3,"seconds":null,"ids":[70],"crops":[null],"caption":"julep"},{"k":3,"seconds":null,"ids":[81],"crops":[null],"caption":"nat geo but omega park!"},{"k":3,"seconds":null,"ids":[83],"crops":[null],"caption":""},{"k":4,"seconds":null,"ids":[37],"crops":[null],"caption":""},{"k":4,"seconds":null,"ids":[36],"crops":[null],"caption":""},{"k":4,"seconds":null,"ids":[75],"crops":[null],"caption":"iphone duo and butterland"},{"k":4,"seconds":null,"ids":[38],"crops":[null],"caption":""},{"k":4,"seconds":null,"ids":[54,53],"crops":[null,null],"caption":""},{"k":4,"seconds":null,"ids":[85],"crops":[{"zoom":1,"x":0.5,"y":0.5,"ratio":0.7497069167643611}],"caption":""},{"k":4,"seconds":null,"ids":[55],"crops":[null],"caption":""},{"k":4,"seconds":null,"ids":[57],"crops":[null],"caption":""},{"k":4,"seconds":null,"ids":[3,58],"crops":[null,null],"caption":""},{"k":5,"seconds":null,"ids":[63],"crops":[null],"caption":""},{"k":5,"seconds":null,"ids":[60],"crops":[null],"caption":""},{"k":5,"seconds":null,"ids":[61,64],"crops":[null,null],"caption":""},{"k":5,"seconds":null,"ids":[62],"crops":[null],"caption":""},{"k":5,"seconds":null,"ids":[86],"crops":[null],"caption":""}]
+const locals=new Map(),isVideo=id=>typeof id==='number'&&id!==79&&((id>=73&&id<=83)||id===86)
 const media=id=>locals.get(id)?.url||'memories/'+id+'.jpg'+(id===22?'?v=full':'')
 const thumb=id=>locals.get(id)?.url||'thumbs/'+id+'.jpg'+(id===22?'?v=full':'')
 const materialize=row=>({...row,id:'album-'+row.ids[0],url:media(row.ids[0]),thumb:thumb(row.ids[0])})
 const editor=$('#editor'),clip=$('#clip')
 const sheet=$('#sheet'),viewer=$('#viewer')
 const focus={1:'46% 52%',4:'50% 44%',5:'48% 56%',8:'58% 55%',9:'50% 60%',10:'48% 57%',12:'50% 68%',13:'50% 66%',14:'45% 60%',15:'50% 63%',17:'50% 49%',18:'50% 48%',19:'50% 62%',23:'68% 60%',24:'50% 50%',25:'50% 58%',26:'50% 58%',27:'50% 29%',28:'50% 54%',29:'55% 60%',30:'72% 57%',31:'4% 35%',34:'42% 44%',35:'50% 58%',43:'50% 56%',45:'45% 54%',47:'50% 55%',49:'54% 52%',52:'50% 47%',54:'47% 61%',61:'50% 54%',65:'52% 51%',66:'48% 70%',79:'50% 43%',83:'50% 69%'}
-const files=x=>x.ids?x.ids.map(media):[src(x)]
+const files=x=>x.end?[]:x.ids?x.ids.map(media):[src(x)]
 const loadImages=x=>files(x).map(url=>{const im=new Image();im.src=url;return im})
 let ahead=[]
 function fitCollage(){
@@ -52,15 +52,23 @@ viewer.onclick=()=>viewer.close()
 let displayed,items=[],photos=standard.map(materialize),mode=1,current=0,shown='',busy=false,uploadChapter=0,db,noticeTimer;
 const cover=k=>artAt(k)==null?'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="560"><rect width="100%" height="100%" fill="'+tint(k)+'"/></svg>'):'art/'+(mode*6+artAt(k))+'.jpg'
 function notice(msg){const o=$('output');o.hidden=false;o.textContent=msg;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>o.hidden=true,4000)}
+for(let i=0;i<42;i++){
+ const star=document.createElement('b')
+ star.setAttribute('aria-hidden','true');star.textContent=i%4?'·':'✦'
+ star.style.cssText='--x:'+((i*37+9)%99)+'%;--y:'+((i*23+7)%98)+'%;--sz:'+(i%4?12:9+i%10)+'px;--delay:'+(-i*.38)+'s'
+ $('#ending').append(star)
+}
+const backdrop=x=>x.end===1?'#171d36':x.end===2?'#f5e7dc':tint(x.k)
 function rebuild(k=0,id){
  const opening=current===0&&scrollY<$('#giftStop').offsetHeight*1.95
  k=Math.max(0,Math.min(titles.length-1,k))
  items=titles.flatMap((_,k)=>[{k},...photos.filter(x=>x.k===k)])
+ for(let end of [1,2])items.push({id:'ending-'+end,k:titles.length-1,end,seconds:end===1?4:0})
  $('#pages').replaceChildren(...items.map(()=>document.createElement('section')))
  current=items.findIndex(x=>x.k===k&&x.id===id)
  if(current<0)current=items.findIndex(x=>x.k===k)
  if(!opening||current!==0)scrollTo({top:$('#pages').children[current].offsetTop,behavior:'instant'})
- if(shown===key()&&!busy){wash.style.background=tint(k);update(items[current]);reschedule()}else render()
+ if(shown===key()&&!busy){wash.style.background=backdrop(items[current]);update(items[current]);reschedule()}else render()
 }
 function go(i){if(i<0||i>=items.length)return;$('#pages').children[i].scrollIntoView({behavior:reduce.matches||Math.abs(current-i)>1?'instant':'smooth'})}
 function choose(k){dialog.close();go(items.findIndex(x=>x.k===k))}
@@ -97,7 +105,9 @@ let scrollIdle
 addEventListener('scroll',()=>{clearAdvance();clearTimeout(scrollIdle);scrollIdle=setTimeout(reschedule,130)},{passive:true})
 
 function update(x){
- const k=x.k,group=items.filter(y=>y.k===k),n=group.indexOf(x);
+ if(x.end)document.body.dataset.end=x.end
+ else delete document.body.dataset.end
+ const k=x.k,group=items.filter(y=>!y.end&&y.k===k),n=group.indexOf(x);
  document.body.toggleAttribute('data-poster',mode===0);document.body.toggleAttribute('data-photo',!!n)
  $('#note').textContent=x.caption||''
  document.body.classList.toggle('noted',!!x.caption)
@@ -110,15 +120,15 @@ function update(x){
  if(!reduce.matches&&!dialog.open)clip.play().catch(()=>{})
  }else if(clip.hasAttribute('src')){clip.removeAttribute('src');clip.load()}
  compose(x);picture.className=x.ids?.length>1?'collage':n?'personal':mode===0||artAt(k)===1?'safe':''
- displayed=x; if(items[current+1])ahead=loadImages(items[current+1]);printEl.src=src(x);printEl.alt=n?'Chapter '+(k+1)+', photo '+n:notes[artAt(k)]||titles[k]
- $('#echo').style.backgroundImage=x.ids?.length>1?'none':'url("'+src(x)+'")'
- const art=artAt(k),plain=!n&&art===null
+ displayed=x; if(items[current+1])ahead=loadImages(items[current+1]);if(!x.end)printEl.src=src(x);printEl.alt=n?'Chapter '+(k+1)+', photo '+n:notes[artAt(k)]||titles[k]
+ $('#echo').style.backgroundImage=x.end||x.ids?.length>1?'none':'url("'+src(x)+'")'
+ const art=artAt(k),plain=!x.end&&!n&&art===null
  document.body.classList.toggle('titleCard',plain)
  document.body.classList.toggle('retitled',!n&&mode===0&&!plain&&titles[k]!==['Winter',...initialTitles.slice(1)][art])
  document.body.style.setProperty('--chapter-color',tint(k))
  $('h1').textContent=titles[k];$('h1').className=titles[k].length>12?'long':''
  $('h1').style.setProperty('--title-size',Math.max(5,Math.min(14,37/Math.sqrt(titles[k].length)))+'vmin')
- $('#number').textContent='Chapter '+num(k+1)+(n?'  ·  '+n+' / '+(group.length-1):' / '+num(titles.length))
+ $('#number').textContent=x.end?'':'Chapter '+num(k+1)+(n?'  ·  '+n+' / '+(group.length-1):' / '+num(titles.length))
  $('#bars').replaceChildren(...titles.map((_,j)=>{let el=document.createElement('i');if(j<=k)el.className='on';return el}))
  $('#next span').textContent=current===items.length-1?'Back to start':items[current+1]?.id?(n?'Next':'View photos'):'Next chapter'
  $('#next svg').style.transform=current===items.length-1?'rotate(180deg)':''
@@ -130,14 +140,14 @@ async function render(){
  if(busy)return;busy=true
  const layers=[picture,$('#caption')]
  while(shown!==key()){
- if(!shown||reduce.matches){shown=key();wash.style.background=tint(items[current].k);update(items[current]);break}
- const quick=()=>displayed?.id && items[current].id && displayed.k===items[current].k
+ if(!shown||reduce.matches){shown=key();wash.style.background=backdrop(items[current]);update(items[current]);break}
+ const quick=()=>!displayed?.end&&!items[current].end&&displayed?.id && items[current].id && displayed.k===items[current].k
  const exit=layers.map(el=>play(el,[{opacity:1},{opacity:0}],quick()?120:205))
  await exit[0].finished
  do{
  shown=key()
  const x=items[current],images=loadImages(x)
- const bg=tint(x.k),fade=play(wash,[{backgroundColor:getComputedStyle(wash).backgroundColor},{backgroundColor:bg}],quick()?55:310)
+ const bg=backdrop(x),fade=play(wash,[{backgroundColor:getComputedStyle(wash).backgroundColor},{backgroundColor:bg}],quick()?55:310)
  await Promise.all([fade.finished,...images.map(im=>im.decode().catch(()=>{}))])
  wash.style.backgroundColor=bg;fade.cancel()
  }while(shown!==key())
@@ -225,7 +235,7 @@ clip.onpause=()=>$('#playClip').textContent='Play'
 clip.ontimeupdate=()=>{if(Number.isFinite(clip.duration)&&clip.duration)$('#seekClip').value=clip.currentTime/clip.duration*100}
 $('#seekClip').oninput=e=>{if(Number.isFinite(clip.duration))clip.currentTime=clip.duration*e.target.value/100}
 
-const book={"name":"Claire & Yiko","label":"2026 Wrapped","sections":[{"title":"Winter in Philly & NY","art":0,"color":0},{"title":"Cancún","art":1,"color":1},{"title":"Cambridge & Westford","art":2,"color":2},{"title":"Montréal","art":3,"color":3},{"title":"West Coast ft. Joshua Tree","art":4,"color":4},{"title":"Disneyland Christmas","art":5,"color":5}]}
+const book={"name":"Mimi Time Exclusive | Claire & Yiko","label":"2026 Wrapped","sections":[{"title":"Winter in Philly & NY","art":0,"color":0},{"title":"Cancún","art":1,"color":1},{"title":"Cambridge & Westford","art":2,"color":2},{"title":"Montréal & Foliage","art":3,"color":3},{"title":"West Coast ft. Joshua Tree","art":4,"color":4},{"title":"Disneyland Christmas","art":5,"color":5}]}
 const num=n=>String(n).padStart(2,'0')
 const artAt=k=>book.sections[k]?.art
 const tint=k=>colors[mode][book.sections[k]?.color??0]

@@ -58,3 +58,8 @@ function showTitle(){$('#titleStop').scrollIntoView({behavior:reduce.matches?'in
  addEventListener('scroll',sync,{passive:true})
  draw();sync()
 })()
+if(location.hash==='#fireworks'){
+ const finale=()=>{const i=items.findIndex(x=>x.ids?.[0]===86);if(i!==-1)go(i)}
+ if(document.querySelector('#editor'))window.addEventListener('albumReady',finale,{once:true})
+ else requestAnimationFrame(finale)
+}
