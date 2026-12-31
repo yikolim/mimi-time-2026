@@ -158,7 +158,9 @@ body[data-end="2"] .letter{display:block;color:#202e49;font:400 calc(5.55*var(--
 .letter p{margin:.95em 0 0;animation-delay:1s}
 .letter i{display:block;width:2.5em;height:1px;background:#976347;margin:1.65em auto;animation-delay:2s}
 .letter div{font:400 2.05em/1 var(--script);letter-spacing:-.04em;animation-delay:2.45s}
-.letter p:last-child{animation-delay:3.35s;font-size:.9em}
+.letter .signature{display:block;margin-top:1.15em;font:400 1.42em/1.2 var(--script);letter-spacing:-.02em;animation-delay:4.55s}
+.letter .signature span{font:italic .65em Georgia,serif}
+.letter p:last-of-type{animation-delay:3.35s;font-size:.9em}
 .letter span{color:#982d39}
 body[data-end="2"] footer{color:#253451;text-shadow:none}
 @keyframes inkIn{from{clip-path:inset(-50% 110% -50% -30%);opacity:0;transform:translateY(10px)}to{clip-path:inset(-50% -30%);opacity:1;transform:none}}
