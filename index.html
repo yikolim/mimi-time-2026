@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claire & Yiko — 2026 Wrapped</title>
+<link rel="preload" href="art/6.jpg" as="image">
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="studio.css?v=10"><link rel="stylesheet" href="crop.css?v=10"><link rel="stylesheet" href="opening.css?v=15"></head>
+<body>
+<audio loop preload="metadata" src="music.mp3" id="soundtrack"></audio>
+<button type="button" id="music" aria-label="Play music">
+<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+<path class="on" d="M15.6 8.4a5.2 5.2 0 0 1 0 7.2M18.6 5.5a9.4 9.4 0 0 1 0 13"/>
+<path class="off" d="m16 9 6 6m-6 0 6-6"/></svg></button>
+<div id="giftStop" aria-hidden="true"></div>
+<div id="titleStop" aria-hidden="true"></div>
+<div id="present" role="region" aria-label="Christmas present">
+ <div id="giftLabel" aria-hidden="true">
+ <div id="giftTitle">one year of <em>mimi time</em></div>
+ <div class="kisses">🥰😘❤️</div>
+ </div>
+ <div class="wrap flapTop"></div><div class="wrap flapBottom"></div>
+ <div class="wrap west"></div><div class="wrap east"></div>
+ <div class="ribbon north"></div><div class="ribbon south"></div>
+ <div class="ribbon leftBand"></div><div class="ribbon rightBand"></div>
+ <div id="bow" aria-hidden="true">
+ <svg viewBox="-150 -78 300 295" xmlns="http://www.w3.org/2000/svg">
+ <path class="bowPiece loopL" fill-rule="evenodd" d="M2 0C-19 -13 -54 -73 -103 -65C-140 -60 -135 -4 -110 10C-74 28 -23 11 2 4ZM-5 0C-39 -5 -71 18 -96 7C-111 1 -120 -42 -104 -57C-76 -62 -49 -13 -5 0Z"/>
+ <path class="bowPiece loopR" fill-rule="evenodd" d="M-2 0C14 -19 62 -78 108 -65C143 -55 144 -3 109 13C83 25 31 14 -2 3ZM6 0C37 10 91 15 107 1C121 -11 128 -53 107 -58C64 -66 40 -16 6 0Z"/>
+ <path class="bowPiece tailL" d="M0 0Q-25 12 -48 40C-86 82 -54 163 -114 176Q-138 182 -149 191L-133 194C-109 177 -83 175 -67 144C-49 109 -61 71 -44 45Q-13 25 3 2Z"/>
+ <path class="bowPiece tailR" d="M0 0Q48 18 66 42C99 75 73 120 85 144C100 157 128 158 130 202C119 175 93 174 73 146C56 118 78 79 60 43Q22 28 -3 2Z"/>
+ <ellipse class="bowPiece knot" rx="7" ry="6"/>
+ </svg>
+</div>
+<div id="christmasNote"><div>2026<br>wrapped</div></div>
+<button id="unwrap" type="button">scroll to unwrap<svg aria-hidden="true" viewBox="0 0 30 28"><path d="M15 2q-1 11 0 22 M6 15l9 10 9-10" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<div id="wash"></div>
+<main>
+<div id="picture"><div id="echo"></div><img id="print" alt="Winter in Philly" src="art/6.jpg"><div id="singleFrame" hidden></div><div id="videoFrame" hidden></div><div id="videoButtons" hidden><button id="playClip">Play</button><input type="range" min="0" max="100" step="0.1" value="0" id="seekClip" aria-label="Seek video"><button id="soundClip">Unmute</button></div><video id="clip" hidden playsinline muted loop controls preload="metadata"></video><div id="sheet"></div></div>
+<div id="shade"></div>
+<header><div id="bars"></div>
+<div class="line"><button id="home" aria-label="Claire and Yiko, back to Winter in Philly">Claire &amp; Yiko <span>2026 WRAPPED</span></button>
+<button id="menu" aria-label="Chapters, styles and photos"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button></div></header>
+<footer><div id="caption" aria-live="polite"><div id="note"></div><small id="number"></small><h1>Winter in Philly</h1></div>
+<div class="line"><span></span>
+<button id="next"><span>Next chapter</span><svg viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></button></div></footer>
+</main>
+<div id="pages"></div>
+<dialog aria-labelledby="heading"><div class="line"><h2 id="heading">Chapters</h2><button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+<nav aria-label="Illustration style"><button>Poster</button><button>Pencil</button></nav>
+<div id="chapters"></div>
+<div id="library"></div></dialog>
+<dialog id="viewer" aria-label="Full photo"><img alt=""><button aria-label="Close photo">×</button></dialog><script src="story.js"></script><script src="opening.js"></script><script src="music.js"></script></body></html>
