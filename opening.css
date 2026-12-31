@@ -78,3 +78,4 @@ body:has(#present:not(.revealed):not([hidden])) #music{background:transparent;co
  #present.revealed #giftTitle em{animation-delay:.5s}
  #present.revealed .kisses{animation-delay:.92s}
 }
+#music[aria-label="Play music"]::before{content:"Play music";position:absolute;right:100%;white-space:nowrap;background:#153c36e6;color:#fffaf0;padding:7px 11px;margin-right:5px;border-radius:22px;font:italic 15px Georgia,serif;letter-spacing:0;text-transform:none}

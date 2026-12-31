@@ -18,7 +18,7 @@ function showTitle(){$('#titleStop').scrollIntoView({behavior:reduce.matches?'in
   label.setAttribute('aria-hidden',String(p<.8))
   $('#giftTitle em').style.opacity=ease(.83,.96);$('.kisses').style.opacity=ease(.9,1)
   gift.classList.toggle('revealed',p>.6)
-  prompt.firstChild.nodeValue=p<.5?'scroll to unwrap':'scroll to begin'
+  prompt.firstChild.nodeValue=p<.5?'tap to unwrap':'scroll to begin'
   prompt.style.opacity=1-ease(0,.12)+ease(.91,1)*fade
   const card=ease(.03,.38)
   move('#christmasNote','translate(-50%,-50%) translateY('+card*80+'dvh) rotate('+(-card*14)+'deg)')
