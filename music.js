@@ -23,7 +23,7 @@
  function start(e){
   if(toggle.contains(e.target)||e.target.closest?.('dialog')||e.metaKey||e.ctrlKey)return
   sync(true)
-  if(clipNeedsTap&&!clip.hidden&&e.target!==clip&&!e.target.closest?.('#videoButtons')){
+  if(clipNeedsTap&&e.type==='click'&&!clip.paused&&!clip.hidden&&e.target!==clip&&!e.target.closest?.('#videoButtons')){
    clipNeedsTap=false
    clip.muted=false
    playStoryClip()

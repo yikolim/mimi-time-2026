@@ -21,16 +21,30 @@ clip.addEventListener('volumechange',()=>{
   showClipSound()
  }
 })
+let clipGeneration=0,clipStarted=false,clipRetry
+function clipAvailable(){
+ return !clip.hidden&&!document.hidden&&!$('dialog[open]')&&!clip.ended
+}
+function retryClip(){
+ if(!clipStarted&&clipAvailable()&&clip.paused)playStoryClip()
+}
 function playStoryClip(){
- const source=clip.src
+ if(!clipAvailable())return
+ const generation=clipGeneration
  clip.play().catch(err=>{
-  if(err.name!=='NotAllowedError'||clip.hidden||clip.src!==source||clip.muted)return
-  clipNeedsTap=true
-  clip.muted=true
-  showClipSound()
-  clip.play().catch(()=>{})
+  if(generation!==clipGeneration||!clipAvailable()||!clip.paused)return
+  if(err.name==='NotAllowedError'&&!clip.muted){
+   clipNeedsTap=true
+   clip.muted=true
+   showClipSound()
+   clip.play().catch(()=>{})
+  }
  })
 }
+clip.addEventListener('playing',()=>{clipStarted=true;clearTimeout(clipRetry)})
+clip.addEventListener('canplay',retryClip)
+document.addEventListener('visibilitychange',retryClip)
+document.addEventListener('close',()=>requestAnimationFrame(retryClip),true)
 const sheet=$('#sheet'),viewer=$('#viewer')
 const focus={1:'46% 52%',4:'50% 44%',5:'48% 56%',8:'58% 55%',9:'50% 60%',10:'48% 57%',12:'50% 68%',13:'50% 66%',14:'45% 60%',15:'50% 63%',17:'50% 49%',18:'50% 48%',19:'50% 62%',23:'68% 60%',24:'50% 50%',25:'50% 58%',26:'50% 58%',27:'50% 29%',28:'50% 54%',29:'55% 60%',30:'72% 57%',31:'4% 35%',34:'42% 44%',35:'50% 58%',43:'50% 56%',45:'45% 54%',47:'50% 55%',49:'54% 52%',52:'50% 47%',54:'47% 61%',61:'50% 54%',65:'52% 51%',66:'48% 70%',79:'50% 43%',83:'50% 69%'}
 const files=x=>x.end?[]:x.ids?x.ids.map(media):[src(x)]
@@ -229,13 +243,16 @@ function update(x){
  const movie=isVideo(x.ids?.[0])
  clearAdvance();clip.loop=autoTime(x)!==-1||autoPaused
  frameSlide(x,movie)
+ clipGeneration++;clearTimeout(clipRetry);clipStarted=false
  clip.pause();clip.hidden=!movie
  if(movie){
  clip.src='clips/'+x.ids[0]+'.mp4';clip.poster=x.url
  clipNeedsTap=false
  clip.muted=videoMuted
  showClipSound()
- if(!dialog.open)playStoryClip()
+ clip.autoplay=!$('dialog[open]')
+ playStoryClip()
+ clipRetry=setTimeout(retryClip,900)
  }else if(clip.hasAttribute('src')){clip.removeAttribute('src');clip.load()}
  compose(x);picture.className=x.ids?.length>1?'collage':n?'personal':mode===0||artAt(k)===1?'safe':''
  displayed=x; if(items[current+1])ahead=loadImages(items[current+1]);if(!x.end)printEl.src=src(x);printEl.alt=n?'Chapter '+(k+1)+', photo '+n:notes[artAt(k)]||titles[k]
@@ -273,7 +290,7 @@ async function render(){
  const enter=layers.map((el,i)=>play(el,[{opacity:0,transform:i?'translateY(15px)':'scale(1.04)'},{opacity:1,transform:'none'}],items[current].id?260:465,i*45))
  await enter[1].finished;enter.forEach(a=>a.cancel())
  }
- busy=false;reschedule()
+ busy=false;retryClip();reschedule()
 }
 let width=innerWidth,height=innerHeight
 function track(){
