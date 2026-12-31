@@ -71,7 +71,7 @@ body:has(#present:not(.revealed):not([hidden])) #music{background:transparent;co
 #giftTitle strong{display:block;font-size:1.37em;line-height:1.12;font-weight:600;letter-spacing:-.045em}
 #giftTitle i{display:block;width:2.5em;height:1px;background:#976347;margin:1.4em auto}
 #giftTitle em{font:400 2.65em/1 var(--script);transform:none;letter-spacing:-.04em;margin:0}
-.kisses{margin-top:calc(6*var(--u));font-size:calc(5.5*var(--u))}
+.kisses{margin-top:calc(6*var(--u));font:italic calc(5.5*var(--u))/1.25 Georgia,serif;letter-spacing:-.025em}
 @media(prefers-reduced-motion:no-preference){
  #present.revealed #giftTitle strong,#present.revealed #giftTitle i,#present.revealed #giftTitle em,#present.revealed .kisses{animation:riseLine 1s ease-out backwards}
  #present.revealed #giftTitle i{animation-delay:.24s}
