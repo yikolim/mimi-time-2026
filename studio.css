@@ -176,3 +176,27 @@ body[data-end="2"] footer .line{justify-content:flex-end;gap:20px}
 #celebrate{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 #celebrate i{position:absolute;left:50%;top:45%;width:6px;height:11px;border-radius:1px}
 @media(max-width:370px){#pace{font-size:11px;gap:4px}#next{gap:3px}#add{gap:3px}}
+#ranking{display:none}
+body[data-end="3"] #ending{background:radial-gradient(ellipse at 90% 0%,#f9d8d0,transparent 60%),linear-gradient(165deg,#fdf5e9,#ecf3ef 55%,#bad5e8)}
+body[data-end="3"] #ranking{display:grid;place-items:center;pointer-events:auto;color:#202e49;position:absolute;inset:max(66px,calc(env(safe-area-inset-top) + 52px)) 0 max(65px,calc(env(safe-area-inset-bottom) + 61px));overflow:auto;padding:0 6vw}
+#ending:after{pointer-events:none}
+#ranking h2{font:500 clamp(26px,7.6vw,42px)/1.1 Georgia,serif;letter-spacing:-.045em;margin:0;outline:none}
+#rankForm{width:min(100%,410px)}
+#rankForm p{font:italic 17px Georgia,serif;margin:8px 0 clamp(12px,2.5dvh,28px)}
+#choices button{width:100%;justify-content:start;gap:14px;border-top:1px solid #22364b22;font:400 clamp(16px,2.3dvh,21px) Georgia,serif;letter-spacing:-.02em;min-height:clamp(40px,5.7dvh,55px)}
+#choices span,#rankRows small{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1px solid #20355080;flex:none;font:500 14px Georgia;letter-spacing:0}
+#choices [aria-pressed=true] span,#rankRows small{background:#233953;color:#fff9eb}
+#choices button:disabled{opacity:.48}
+#submitPicks{padding:0 12px;width:100%;margin-top:clamp(12px,2.5dvh,26px);border-radius:40px;background:#203550;color:#fffaf1;min-height:48px;font:500 15px system-ui}
+#submitPicks:disabled{opacity:.55}
+body[data-end="3"] footer{color:#233953;text-shadow:none}
+body[data-end="3"] footer .line{justify-content:flex-end;gap:20px}
+#rankResult{width:min(100%,610px)}
+#rankResult h2{font:400 clamp(44px,13vw,70px) var(--script);margin-bottom:5dvh}
+.namesPair,#rankRows>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.namesPair{font:600 22px Georgia;padding-bottom:12px}
+#rankRows>div{border-top:1px solid #20355030;padding:2.3dvh 0;font:400 clamp(16px,4.5vw,22px)/1.2 Georgia;letter-spacing:-.025em}
+#rankRows span{display:flex;flex-direction:column;align-items:center;gap:8px;text-wrap:balance}
+#repick{margin:2dvh auto 0;text-decoration:underline;text-underline-offset:5px;font:italic 16px Georgia}
+@media(prefers-reduced-motion:no-preference){#rankResult:not([hidden]){animation:riseLine .7s ease both}#rankRows span:last-child{animation:riseLine .85s .35s ease both}}
+@media(max-height:700px) and (min-width:550px){#rankForm{width:min(100%,710px)}#choices{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}#submitPicks{max-width:360px;margin-inline:auto}}

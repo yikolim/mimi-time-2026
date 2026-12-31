@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Claire & Yiko — 2026 Wrapped</title>
 <link rel="preload" href="art/6.jpg" as="image">
-<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="studio.css?v=19"><link rel="stylesheet" href="crop.css?v=16"><link rel="stylesheet" href="opening.css?v=19"></head>
+<link rel="stylesheet" href="style.css?v=10"><link rel="stylesheet" href="studio.css?v=20"><link rel="stylesheet" href="crop.css?v=16"><link rel="stylesheet" href="opening.css?v=20"></head>
 <body>
 <audio loop preload="metadata" src="music.mp3" id="soundtrack"></audio>
 <button type="button" id="music" aria-label="Play music">
@@ -38,6 +38,20 @@
 <div id="wash"></div>
 <main>
 <div id="picture"><div id="ending" aria-live="polite">
+ <div id="ranking">
+  <div id="rankForm">
+   <h2>Which are your favorites?</h2>
+   <p>Choose your top 3 in order.</p>
+   <div id="choices"></div>
+   <button id="submitPicks" disabled>Submit &amp; reveal Yiko’s ranking</button>
+  </div>
+  <div id="rankResult" hidden>
+   <h2 id="rankHeading" tabindex="-1">Our top 3</h2>
+   <div class="namesPair"><span>Claire</span><span>Yiko</span></div>
+   <div id="rankRows"></div>
+   <button id="repick">Choose again</button>
+  </div>
+ </div>
  <div class="wrapLine"><span>That's</span> <span>a wrap!</span></div>
  <div class="letter">
   <strong>Of all the places we<br>explored in 2026,</strong>
@@ -61,4 +75,4 @@
 <nav aria-label="Illustration style"><button>Poster</button><button>Pencil</button></nav>
 <div id="chapters"></div>
 <div id="library"></div></dialog>
-<dialog id="viewer" aria-label="Full photo"><img alt=""><button aria-label="Close photo">×</button></dialog><script src="story.js?v=19"></script><script src="opening.js?v=19"></script><script src="music.js"></script></body></html>
+<dialog id="viewer" aria-label="Full photo"><img alt=""><button aria-label="Close photo">×</button></dialog><script src="story.js?v=20"></script><script src="opening.js?v=20"></script><script src="music.js"></script></body></html>

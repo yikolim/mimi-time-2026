@@ -58,12 +58,56 @@ for(let i=0;i<42;i++){
  star.style.cssText='--x:'+((i*37+9)%99)+'%;--y:'+((i*23+7)%98)+'%;--sz:'+(i%4?12:9+i%10)+'px;--delay:'+(-i*.38)+'s'
  $('#ending').append(star)
 }
-const backdrop=x=>x.end===1?'#171d36':x.end===2?'#f5e7dc':tint(x.k)
+const trips=['Philadelphia','New York','Greater Boston','Cancún','San Francisco','Montréal + Québec','LA + Joshua Tree','Portland, Maine','Providence, Rhode Island','Burlington, Vermont']
+const picks=[],choices=$('#choices'),submitPicks=$('#submitPicks')
+function refreshPicks(){
+ for(const [i,b] of Array.from(choices.children).entries()){
+  const rank=picks.indexOf(i)+1
+  b.firstChild.textContent=rank||''
+  b.setAttribute('aria-pressed',String(!!rank))
+  b.setAttribute('aria-label',trips[i]+(rank?', rank '+rank:''))
+  b.disabled=!rank&&picks.length===3
+ }
+ submitPicks.disabled=picks.length!==3
+}
+trips.forEach((name,i)=>{
+ const button=document.createElement('button')
+ button.append(document.createElement('span'),name)
+ button.onclick=()=>{
+  if(picks.includes(i))picks.splice(picks.indexOf(i),1)
+  else if(picks.length<3)picks.push(i)
+  refreshPicks()
+ }
+ choices.append(button)
+})
+function resetPicks(){
+ picks.length=0
+ $('#rankResult').hidden=true;$('#rankForm').hidden=false
+ $('#rankRows').replaceChildren();refreshPicks()
+}
+resetPicks()
+submitPicks.onclick=()=>{
+ if(picks.length!==3)return
+ const yiko=[5,6,0]
+ $('#rankRows').replaceChildren(...picks.map((id,i)=>{
+  const pair=document.createElement('div')
+  for(const name of [trips[id],trips[yiko[i]]]){
+   const cell=document.createElement('span'),rank=document.createElement('small')
+   rank.textContent=i+1;cell.append(rank,name);pair.append(cell)
+  }
+  return pair
+ }))
+ $('#rankForm').hidden=true;$('#rankResult').hidden=false
+ $('#rankHeading').focus({preventScroll:true})
+}
+$('#repick').onclick=()=>{resetPicks();choices.firstChild.focus({preventScroll:true})}
+
+const backdrop=x=>x.end===3?'#edf2ed':x.end===1?'#171d36':x.end===2?'#f5e7dc':tint(x.k)
 function rebuild(k=0,id){
  const opening=current===0&&scrollY<$('#giftStop').offsetHeight*1.95
  k=Math.max(0,Math.min(titles.length-1,k))
  items=titles.flatMap((_,k)=>[{k},...photos.filter(x=>x.k===k)])
- for(let end of [1,2])items.push({id:'ending-'+end,k:titles.length-1,end,seconds:end===1?4:0})
+ for(let end of [1,2,3])items.push({id:'ending-'+end,k:titles.length-1,end,seconds:end===1?4:end===2?10:0})
  $('#pages').replaceChildren(...items.map(()=>document.createElement('section')))
  current=items.findIndex(x=>x.k===k&&x.id===id)
  if(current<0)current=items.findIndex(x=>x.k===k)
@@ -78,7 +122,8 @@ const pace=$('#pace')
 let autoPaused=reduce.matches,advanceTimer,holding=false
 try{const savedPace=localStorage.getItem('mimi-autoscroll');if(savedPace!==null)autoPaused=savedPace==='off'}catch{}
 function autoTime(x){
- if(!x?.id||current===items.length-1)return 0
+ if(!x||current===items.length-1)return 0
+ if(!x.id)return 3
  return x.seconds??(isVideo(x.ids[0])?-1:3)
 }
 function clearAdvance(){clearTimeout(advanceTimer)}
@@ -88,7 +133,7 @@ function canAdvance(){
 function reschedule(){
  clearAdvance()
  const time=autoTime(displayed)
- pace.hidden=displayed?.end===2
+ pace.hidden=displayed?.end===3
  pace.setAttribute('aria-checked',String(!autoPaused))
  clip.loop=time!==-1||autoPaused
  if(!time||!canAdvance())return
@@ -149,7 +194,7 @@ function update(x){
  $('h1').style.setProperty('--title-size',Math.max(5,Math.min(14,37/Math.sqrt(titles[k].length)))+'vmin')
  $('#number').textContent=x.end?'':'Chapter '+num(k+1)+(n?'  ·  '+n+' / '+(group.length-1):' / '+num(titles.length))
  $('#bars').replaceChildren(...titles.map((_,j)=>{let el=document.createElement('i');if(j<=k)el.className='on';return el}))
- $('#next span').textContent=current===items.length-1?'Back to start':items[current+1]?.id?(n?'Next':'View photos'):'Next chapter'
+ $('#next span').textContent=current===items.length-1?'Back to start':x.end===2?'Rank your trips':items[current+1]?.id?(n?'Next':'View photos'):'Next chapter'
  $('#next svg').style.transform=current===items.length-1?'rotate(180deg)':''
 
 }
@@ -184,9 +229,9 @@ function track(){
  if(n!==current){current=n;render()}
 }
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track)
-$('#home').onclick=()=>go(0);const rewrap=()=>scrollTo({top:0,behavior:current||reduce.matches?'instant':'smooth'})
+$('#home').onclick=()=>go(0);const rewrap=()=>{resetPicks();scrollTo({top:0,behavior:current||reduce.matches?'instant':'smooth'})}
 next.onclick=()=>current===items.length-1?rewrap():go(current+1)
-addEventListener('keydown',e=>{if((e.target===pace||e.target===$('#music'))&&[' ','Enter'].includes(e.key))return;if(viewer.open||e.target===clip||dialog.open||e.metaKey||e.altKey||e.ctrlKey)return;
+addEventListener('keydown',e=>{if(e.target.closest?.('#ranking'))return;if((e.target===pace||e.target===$('#music'))&&[' ','Enter'].includes(e.key))return;if(viewer.open||e.target===clip||dialog.open||e.metaKey||e.altKey||e.ctrlKey)return;
  if(e.key==='Home'){e.preventDefault();rewrap();return}
  if(!current&&['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();if(scrollY>1.5*innerHeight)showTitle();else rewrap();return}
  if(scrollY<$('#giftStop').offsetHeight*1.95&&e.key!=='End'){
