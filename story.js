@@ -76,9 +76,10 @@ function choose(k){dialog.close();go(items.findIndex(x=>x.k===k))}
 const next=$('#next'), src=x=>x.url||cover(x.k)
 const pace=$('#pace')
 let autoPaused=reduce.matches,advanceTimer,holding=false
+try{const savedPace=localStorage.getItem('mimi-autoscroll');if(savedPace!==null)autoPaused=savedPace==='off'}catch{}
 function autoTime(x){
  if(!x?.id||current===items.length-1)return 0
- return x.seconds??(isVideo(x.ids[0])?-1:5)
+ return x.seconds??(isVideo(x.ids[0])?-1:3)
 }
 function clearAdvance(){clearTimeout(advanceTimer)}
 function canAdvance(){
@@ -87,15 +88,14 @@ function canAdvance(){
 function reschedule(){
  clearAdvance()
  const time=autoTime(displayed)
- pace.hidden=!time
- pace.textContent=autoPaused?'▶ Resume':'Ⅱ Pause'
- pace.setAttribute('aria-label',autoPaused?'Resume auto-scroll':'Pause auto-scroll')
+ pace.hidden=displayed?.end===2
+ pace.setAttribute('aria-checked',String(!autoPaused))
  clip.loop=time!==-1||autoPaused
  if(!time||!canAdvance())return
  if(time===-1){if(clip.ended)go(current+1);return}
  advanceTimer=setTimeout(()=>{if(canAdvance())go(current+1)},time*1000)
 }
-pace.onclick=()=>{autoPaused=!autoPaused;reschedule()}
+pace.onclick=()=>{autoPaused=!autoPaused;try{localStorage.setItem('mimi-autoscroll',autoPaused?'off':'on')}catch{}reschedule()}
 clip.addEventListener('ended',reschedule)
 document.addEventListener('visibilitychange',reschedule)
 document.addEventListener('pointerdown',()=>{holding=true;clearAdvance()},true)
@@ -104,7 +104,26 @@ for(const el of all('dialog'))new MutationObserver(reschedule).observe(el,{attri
 let scrollIdle
 addEventListener('scroll',()=>{clearAdvance();clearTimeout(scrollIdle);scrollIdle=setTimeout(reschedule,130)},{passive:true})
 
+function celebrate(x){
+ $('#celebrate')?.remove()
+ if(reduce.matches||!x.ids?.includes(41))return
+ const layer=document.createElement('div')
+ layer.id='celebrate';layer.setAttribute('aria-hidden','true');picture.append(layer)
+ for(let i=0;i<62;i++){
+  const bit=document.createElement('i'),side=i%2?1:-1
+  bit.style.background=['#ffc45c','#f8929c','#f8f3db','#84c7c2','#a89bdf'][i%5]
+  layer.append(bit)
+  const drift=side*(6+Math.random()*49),spin=side*(240+Math.random()*650)
+  const path=Array.from({length:22},(_,j)=>{
+   const t=j/21
+   return {transform:'translate('+drift*t+'vw,'+(95*t*t-64*t-16*Math.sin(t*Math.PI))+'dvh) rotate('+spin*t+'deg) rotateX('+spin*t*2+'deg)',opacity:Math.min(1,(1-t)*4)}
+  })
+  bit.animate(path,{duration:1550+Math.random()*900,delay:Math.random()*300,fill:'both'})
+ }
+ setTimeout(()=>layer.remove(),2850)
+}
 function update(x){
+ celebrate(x)
  if(x.end)document.body.dataset.end=x.end
  else delete document.body.dataset.end
  const k=x.k,group=items.filter(y=>!y.end&&y.k===k),n=group.indexOf(x);
@@ -117,7 +136,7 @@ function update(x){
  clip.pause();clip.hidden=!movie
  if(movie){
  clip.src='clips/'+x.ids[0]+'.mp4';clip.poster=x.url;clip.muted=true
- if(!reduce.matches&&!dialog.open)clip.play().catch(()=>{})
+ if(!dialog.open)clip.play().catch(()=>{})
  }else if(clip.hasAttribute('src')){clip.removeAttribute('src');clip.load()}
  compose(x);picture.className=x.ids?.length>1?'collage':n?'personal':mode===0||artAt(k)===1?'safe':''
  displayed=x; if(items[current+1])ahead=loadImages(items[current+1]);if(!x.end)printEl.src=src(x);printEl.alt=n?'Chapter '+(k+1)+', photo '+n:notes[artAt(k)]||titles[k]

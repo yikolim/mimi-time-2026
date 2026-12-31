@@ -66,3 +66,15 @@ body:has(#present:not(.revealed):not([hidden])) #music{background:transparent;co
 #present:not(.revealed) #unwrap{background:transparent;top:calc(51% + 12.5*var(--unit));bottom:auto;color:#901816;font:400 calc(4.7*var(--unit))/1.2 Georgia,serif;letter-spacing:-.025em;padding:0;gap:2px;min-height:0}
 #present:not(.revealed) #unwrap:after{display:none}
 #present:not(.revealed) #unwrap svg{width:calc(3.7*var(--unit))}
+#giftLabel{--u:min(1vw,.6dvh);background:radial-gradient(ellipse at 23% 112%,#ebaeac,transparent 48%),linear-gradient(170deg,#94b6d8,#e1e8ed 39%,#fff1dc 70%,#efc3ba);color:#202e49}
+#giftTitle{font:400 calc(5.55*var(--u))/1.36 Georgia,serif;text-transform:none;letter-spacing:-.034em}
+#giftTitle strong{display:block;font-size:1.37em;line-height:1.12;font-weight:600;letter-spacing:-.045em}
+#giftTitle i{display:block;width:2.5em;height:1px;background:#976347;margin:1.4em auto}
+#giftTitle em{font:400 2.65em/1 var(--script);transform:none;letter-spacing:-.04em;margin:0}
+.kisses{margin-top:calc(6*var(--u));font-size:calc(5.5*var(--u))}
+@media(prefers-reduced-motion:no-preference){
+ #present.revealed #giftTitle strong,#present.revealed #giftTitle i,#present.revealed #giftTitle em,#present.revealed .kisses{animation:riseLine 1s ease-out backwards}
+ #present.revealed #giftTitle i{animation-delay:.24s}
+ #present.revealed #giftTitle em{animation-delay:.5s}
+ #present.revealed .kisses{animation-delay:.92s}
+}

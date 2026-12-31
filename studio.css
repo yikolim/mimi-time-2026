@@ -167,3 +167,12 @@ body[data-end="2"] footer{color:#253451;text-shadow:none}
 @media(prefers-reduced-motion:reduce){#ending *{animation:none!important}}
 .letter p{font-size:.98em;line-height:1.36}
 .letter strong{font-weight:600}
+#pace{gap:6px;white-space:nowrap;font:500 12px system-ui;padding:0 2px}
+#pace svg{width:16px;stroke-width:1.3;filter:drop-shadow(0 1px 3px #0004)}
+#pace path{display:none}
+#pace[aria-checked=true] circle{fill:#fff6df;stroke:#fff6df}
+#pace[aria-checked=true] path{display:block;stroke:#204439;stroke-width:2}
+body[data-end="2"] footer .line{justify-content:flex-end;gap:20px}
+#celebrate{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#celebrate i{position:absolute;left:50%;top:45%;width:6px;height:11px;border-radius:1px}
+@media(max-width:370px){#pace{font-size:11px;gap:4px}#next{gap:3px}#add{gap:3px}}

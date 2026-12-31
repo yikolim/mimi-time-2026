@@ -16,7 +16,7 @@ function showTitle(){$('#titleStop').scrollIntoView({behavior:reduce.matches?'in
   label.style.opacity=fade;$("#giftTitle").style.opacity=title
   label.style.transform='translateY('+(-(1-fade)*5)+'dvh)'
   label.setAttribute('aria-hidden',String(p<.8))
-  $('.kisses').style.opacity=ease(.86,1)
+  $('#giftTitle em').style.opacity=ease(.83,.96);$('.kisses').style.opacity=ease(.9,1)
   gift.classList.toggle('revealed',p>.6)
   prompt.firstChild.nodeValue=p<.5?'scroll to unwrap':'scroll to begin'
   prompt.style.opacity=1-ease(0,.12)+ease(.91,1)*fade
