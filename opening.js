@@ -59,7 +59,7 @@ function showTitle(){$('#titleStop').scrollIntoView({behavior:reduce.matches?'in
  draw();sync()
 })()
 if(['#fireworks','#rank','#numbers'].includes(location.hash)){
- const finale=()=>{const i=location.hash==="#numbers"?items.findIndex(x=>x.end===4):location.hash==="#rank"?items.length-1:items.findIndex(x=>x.ids?.[0]===86);if(i!==-1)go(i)}
+ const finale=()=>{const i=location.hash==="#numbers"?items.findIndex(x=>x.end===4):location.hash==="#rank"?items.findIndex(x=>x.end===3):items.findIndex(x=>x.ids?.[0]===86);if(i!==-1)go(i)}
  if(document.querySelector('#editor'))window.addEventListener('albumReady',finale,{once:true})
  else requestAnimationFrame(finale)
 }

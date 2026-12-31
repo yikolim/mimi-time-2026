@@ -58,7 +58,7 @@ for(let i=0;i<42;i++){
  star.style.cssText='--x:'+((i*37+9)%99)+'%;--y:'+((i*23+7)%98)+'%;--sz:'+(i%4?12:9+i%10)+'px;--delay:'+(-i*.38)+'s'
  $('#ending').append(star)
 }
-const trips=['Philadelphia','New York','Greater Boston','Cancún','San Francisco','Montréal + Québec','LA + Joshua Tree','Portland, Maine','Providence, Rhode Island','Burlington, Vermont']
+const trips=['Philadelphia','New York','Greater Boston','Cancún','San Francisco','Montréal + Québec','LA + Joshua Tree','Portland','Providence','Burlington']
 const regions=['Pennsylvania, USA','New York, USA','Massachusetts, USA','Quintana Roo, Mexico','California, USA','Québec, Canada','California, USA','Maine, USA','Rhode Island, USA','Vermont, USA']
 const destinations=['Philadelphia','New York City','Greater Boston','Cancún','San Francisco','Montréal + Québec City','Los Angeles + Joshua Tree National Park','Portland','Providence','Burlington']
 const totals=all('#yearNumbers li').map(row=>{
@@ -121,22 +121,21 @@ submitPicks.onclick=()=>{
  $('#rankRows').replaceChildren(...picks.map((id,i)=>{
   const pair=document.createElement('div')
   for(const name of [trips[id],trips[yiko[i]]]){
-   const cell=document.createElement('span'),rank=document.createElement('small')
-   rank.textContent=i+1;cell.append(rank,name);pair.append(cell)
+   const cell=document.createElement('span')
+   cell.textContent=(i+1)+'. '+name;pair.append(cell)
   }
   return pair
  }))
  $('#rankForm').hidden=true;$('#rankResult').hidden=false
- $('#rankHeading').focus({preventScroll:true})
+ $('#ranking').scrollTop=0;$('#rankHeading').focus({preventScroll:true});reschedule()
 }
-$('#repick').onclick=()=>{resetPicks();choices.firstChild.focus({preventScroll:true})}
 
 const backdrop=x=>x.end===4?'#e5f0e6':x.end===3?'#edf2ed':x.end===1?'#171d36':x.end===2?'#f5e7dc':tint(x.k)
 function rebuild(k=0,id){
  const opening=current===0&&scrollY<$('#giftStop').offsetHeight*1.95
  k=Math.max(0,Math.min(titles.length-1,k))
  items=titles.flatMap((_,k)=>[{k},...photos.filter(x=>x.k===k)])
- for(let end of [1,2,4,3])items.push({id:'ending-'+end,k:titles.length-1,end,seconds:end===1?4:end===2?10:end===4?8:0})
+ for(let end of [1,4,3,2])items.push({id:'ending-'+end,k:titles.length-1,end,seconds:end===1?4:end===2?10:end===4?8:0})
  $('#pages').replaceChildren(...items.map(()=>document.createElement('section')))
  current=items.findIndex(x=>x.k===k&&x.id===id)
  if(current<0)current=items.findIndex(x=>x.k===k)
@@ -152,6 +151,7 @@ let autoPaused=reduce.matches,advanceTimer,holding=false
 try{const savedPace=localStorage.getItem('mimi-autoscroll');if(savedPace!==null)autoPaused=savedPace==='off'}catch{}
 function autoTime(x){
  if(!x||current===items.length-1)return 0
+ if(x.end===3)return $('#rankResult').hidden?0:8
  if(!x.id)return 3
  return x.seconds??(isVideo(x.ids[0])?-1:3)
 }
@@ -162,7 +162,7 @@ function canAdvance(){
 function reschedule(){
  clearAdvance()
  const time=autoTime(displayed)
- pace.hidden=displayed?.end===3
+ pace.hidden=displayed?.end===2||(displayed?.end===3&&!time)
  pace.setAttribute('aria-checked',String(!autoPaused))
  clip.loop=time!==-1||autoPaused
  if(!time||!canAdvance())return
@@ -224,7 +224,7 @@ function update(x){
  $('h1').style.setProperty('--title-size',Math.max(5,Math.min(14,37/Math.sqrt(titles[k].length)))+'vmin')
  $('#number').textContent=x.end?'':'Chapter '+num(k+1)+(n?'  ·  '+n+' / '+(group.length-1):' / '+num(titles.length))
  $('#bars').replaceChildren(...titles.map((_,j)=>{let el=document.createElement('i');if(j<=k)el.className='on';return el}))
- $('#next span').textContent=current===items.length-1?'Back to start':x.end===2?'Our year':x.end===4?'Rank your trips':items[current+1]?.id?(n?'Next':'View photos'):'Next chapter'
+ $('#next span').textContent=current===items.length-1?'Back to start':x.end===1?'Our year':x.end===3?'One last note':x.end===4?'Rank your trips':items[current+1]?.id?(n?'Next':'View photos'):'Next chapter'
  $('#next svg').style.transform=current===items.length-1?'rotate(180deg)':''
 
 }
