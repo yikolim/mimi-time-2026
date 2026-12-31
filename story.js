@@ -1,3 +1,4 @@
+const initialTitles=['Winter','Cancún','Westford','Montréal','Joshua Tree','Disneyland Christmas']
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)],
 titles=['Winter in Philly','Cancún','Westford','Montréal','Joshua Tree','Disneyland Christmas'],
 notes=['Dinner for two while the snow fell.','Two paddlers and a raccoon on shore.','Four cats sharing one patch of sun.','Our green car under the red maples.','A little blue Beetle on a winding road.','Two gingerbread friends, one last climb.'],
@@ -59,18 +60,49 @@ function rebuild(k=0,id){
  current=items.findIndex(x=>x.k===k&&x.id===id)
  if(current<0)current=items.findIndex(x=>x.k===k)
  if(!opening||current!==0)scrollTo({top:$('#pages').children[current].offsetTop,behavior:'instant'})
- if(shown===key()&&!busy){wash.style.background=tint(k);update(items[current])}else render()
+ if(shown===key()&&!busy){wash.style.background=tint(k);update(items[current]);reschedule()}else render()
 }
 function go(i){if(i<0||i>=items.length)return;$('#pages').children[i].scrollIntoView({behavior:reduce.matches||Math.abs(current-i)>1?'instant':'smooth'})}
 function choose(k){dialog.close();go(items.findIndex(x=>x.k===k))}
 
 const next=$('#next'), src=x=>x.url||cover(x.k)
+const pace=$('#pace')
+let autoPaused=reduce.matches,advanceTimer,holding=false
+function autoTime(x){
+ if(!x?.id||current===items.length-1)return 0
+ return x.seconds??(isVideo(x.ids[0])?-1:5)
+}
+function clearAdvance(){clearTimeout(advanceTimer)}
+function canAdvance(){
+ return !autoPaused&&!busy&&!holding&&!document.hidden&&!$('dialog[open]')&&displayed===items[current]&&Math.abs(scrollY-$('#pages').children[current].offsetTop)<2
+}
+function reschedule(){
+ clearAdvance()
+ const time=autoTime(displayed)
+ pace.hidden=!time
+ pace.textContent=autoPaused?'▶ Resume':'Ⅱ Pause'
+ pace.setAttribute('aria-label',autoPaused?'Resume auto-scroll':'Pause auto-scroll')
+ clip.loop=time!==-1||autoPaused
+ if(!time||!canAdvance())return
+ if(time===-1){if(clip.ended)go(current+1);return}
+ advanceTimer=setTimeout(()=>{if(canAdvance())go(current+1)},time*1000)
+}
+pace.onclick=()=>{autoPaused=!autoPaused;reschedule()}
+clip.addEventListener('ended',reschedule)
+document.addEventListener('visibilitychange',reschedule)
+document.addEventListener('pointerdown',()=>{holding=true;clearAdvance()},true)
+for(const ev of ['pointerup','pointercancel'])document.addEventListener(ev,()=>{holding=false;reschedule()},true)
+for(const el of all('dialog'))new MutationObserver(reschedule).observe(el,{attributes:true,attributeFilter:['open']})
+let scrollIdle
+addEventListener('scroll',()=>{clearAdvance();clearTimeout(scrollIdle);scrollIdle=setTimeout(reschedule,130)},{passive:true})
+
 function update(x){
  const k=x.k,group=items.filter(y=>y.k===k),n=group.indexOf(x);
  document.body.toggleAttribute('data-poster',mode===0);document.body.toggleAttribute('data-photo',!!n)
  $('#note').textContent=x.caption||''
  document.body.classList.toggle('noted',!!x.caption)
  const movie=isVideo(x.ids?.[0])
+ clearAdvance();clip.loop=autoTime(x)!==-1||autoPaused
  frameSlide(x,movie)
  clip.pause();clip.hidden=!movie
  if(movie){
@@ -113,7 +145,7 @@ async function render(){
  const enter=layers.map((el,i)=>play(el,[{opacity:0,transform:i?'translateY(15px)':'scale(1.04)'},{opacity:1,transform:'none'}],items[current].id?260:465,i*45))
  await enter[1].finished;enter.forEach(a=>a.cancel())
  }
- busy=false
+ busy=false;reschedule()
 }
 let width=innerWidth,height=innerHeight
 function track(){
@@ -125,7 +157,7 @@ function track(){
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track)
 $('#home').onclick=()=>go(0);const rewrap=()=>scrollTo({top:0,behavior:current||reduce.matches?'instant':'smooth'})
 next.onclick=()=>current===items.length-1?rewrap():go(current+1)
-addEventListener('keydown',e=>{if(e.target===$('#music')&&[' ','Enter'].includes(e.key))return;if(viewer.open||e.target===clip||dialog.open||e.metaKey||e.altKey||e.ctrlKey)return;
+addEventListener('keydown',e=>{if((e.target===pace||e.target===$('#music'))&&[' ','Enter'].includes(e.key))return;if(viewer.open||e.target===clip||dialog.open||e.metaKey||e.altKey||e.ctrlKey)return;
  if(e.key==='Home'){e.preventDefault();rewrap();return}
  if(!current&&['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();if(scrollY>1.5*innerHeight)showTitle();else rewrap();return}
  if(scrollY<$('#giftStop').offsetHeight*1.95&&e.key!=='End'){
